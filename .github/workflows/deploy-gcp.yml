@@ -1,22 +1,27 @@
 name: Deploy FastAPI to GCP Cloud Run & Docker Hub
-
-on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'app/**'
-      - 'terf/environment/gcp/**'
-      - '.github/workflows/deploy-gcp.yml'
-      - 'Dockerfile.gcp'                           # get GCP Dockerfile
-      - 'requirements.txt'
-  pull_request:
-    branches: [ main ]
-    paths:
-      - 'app/**'
-      - 'terf/environment/gcp/**'
-      - '.github/workflows/deploy-gcp.yml'
-      - 'Dockerfile.gcp'
-      - 'requirements.txt'
+ 
+# -----------------------------------------------------------------------
+# Temporarily paused automatic push/PR triggers to protect manual Cloud Run
+# & Cloud SQL configurations. Use manual trigger (workflow_dispatch) until
+# GCP settings are fully synced into Terraform/IaC.
+# -----------------------------------------------------------------------
+# on:
+#   push:
+#     branches: [ main ]
+#     paths:
+#       - 'app/**'
+#       - 'terf/environment/gcp/**'
+#       - '.github/workflows/deploy-gcp.yml'
+#       - 'Dockerfile.gcp'                           # get GCP Dockerfile
+#       - 'requirements.txt'
+#   pull_request:
+#     branches: [ main ]
+#     paths:
+#       - 'app/**'
+#       - 'terf/environment/gcp/**'
+#       - '.github/workflows/deploy-gcp.yml'
+#       - 'Dockerfile.gcp'
+#       - 'requirements.txt'
   workflow_dispatch:
 
 env:
