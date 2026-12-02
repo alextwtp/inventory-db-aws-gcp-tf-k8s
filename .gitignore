@@ -15,9 +15,10 @@ htmlcov/
 .env.*
 !.env.example
 
-# Excel data files
+# Excel & data files
 *.xlsx
 *.xls
+data/terraform-drift-check.txt
 !data/sample_inventory.xlsx
 
 # Database / local volumes
