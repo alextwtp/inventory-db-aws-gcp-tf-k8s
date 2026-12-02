@@ -22,7 +22,7 @@ on:
 #       - '.github/workflows/deploy-gcp.yml'
 #       - 'Dockerfile.gcp'
 #       - 'requirements.txt'
-workflow_dispatch:
+  workflow_dispatch:
 
 env:
   GCP_REGION: asia-east1
