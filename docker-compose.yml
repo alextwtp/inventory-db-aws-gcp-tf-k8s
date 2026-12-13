@@ -2,7 +2,7 @@ services:
   mysql:
     image: mysql:8.4
     container_name: my-app-repo  
-    _file:
+    env_file:
       - .env
     ports:
       # Map host port 3307 to MySQL container port 3306
