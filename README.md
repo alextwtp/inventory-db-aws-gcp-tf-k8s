@@ -149,6 +149,7 @@ inventory-db-aws-gcp-tf-k8s/
 │   ├── exceptions.py          # Custom domain exceptions
 │   ├── inventory_service.py   # Business logic for Excel baseline
 │   ├── inventory_mysql_service.py # Business logic for MySQL engine
+│   ├── logger.py              # logging information
 │   └── item.py                # Core Domain models
 ├── data/
 │   └── sample_inventory.xlsx  # Safe sample dataset for local testing

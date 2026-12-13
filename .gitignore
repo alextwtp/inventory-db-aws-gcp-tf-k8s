@@ -15,9 +15,10 @@ htmlcov/
 .env.*
 !.env.example
 
-# Excel & data files
+# Excel, data and chinese log files
 *.xlsx
 *.xls
+log_chinese.py
 data/terraform-drift-check.txt
 !data/sample_inventory.xlsx
 
