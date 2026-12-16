@@ -11,3 +11,5 @@ pytest
 pytest-cov
 cryptography
 boto3
+prometheus-fastapi-instrumentator==8.1.1
+prometheus-fastapi-instrumentator==8.1.1

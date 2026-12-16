@@ -22,7 +22,7 @@ on:
       - '.github/workflows/deploy-aws.yml'
       - 'Dockerfile.aws'                                 
       - 'requirements.txt'
-  workflow_dispatch: # supports manual triggering
+  workflow_dispatch:     # supports manual triggering
 
 env:
   AWS_REGION: ap-northeast-1
@@ -142,9 +142,9 @@ jobs:
 
       - name: Build and Push Docker image
         run: |
-          docker build -f Dockerfile.aws -t alextwtpyeh/inventory-db-aws-terraform-k8s:v4.0.0 . 
-          docker tag alextwtpyeh/inventory-db-aws-terraform-k8s:v4.0.0 alextwtpyeh/inventory-db-aws-terraform-k8s:latest
-          docker push alextwtpyeh/inventory-db-aws-terraform-k8s:v4.0.0
+          docker build -f Dockerfile.aws -t alextwtpyeh/inventory-db-aws-terraform-k8s:v4.2.0 . 
+          docker tag alextwtpyeh/inventory-db-aws-terraform-k8s:v4.2.0 alextwtpyeh/inventory-db-aws-terraform-k8s:latest
+          docker push alextwtpyeh/inventory-db-aws-terraform-k8s:v4.2.0
           docker push alextwtpyeh/inventory-db-aws-terraform-k8s:latest       
 
   # ---------------------------------------------------------------------------------------------

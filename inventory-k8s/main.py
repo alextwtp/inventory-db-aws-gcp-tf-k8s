@@ -12,10 +12,15 @@ from core.exceptions import AppError
 from core.inventory_mysql_service import InventoryMySQLService
 from core.item import Item
 from repository.mysql_repository import MySQLRepository
-
+from prometheus_fastapi_instrumentator import Instrumentator
 
 app = FastAPI(title="Inventory MySQL API")
 
+Instrumentator().instrument(app).expose(app)
+
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
 
 class InventoryRequest(BaseModel):
     pid: str

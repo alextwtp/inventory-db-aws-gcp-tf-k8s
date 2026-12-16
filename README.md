@@ -20,7 +20,7 @@ An end-to-end, lightweight inventory management platform designed for daily stoc
 * **v3.0 (Multi-Cloud Serverless Infrastructure):** Extended with **AWS** (ECS Fargate, RDS, ALB, ACM, KMS) and **GCP** (Cloud Run, Cloud SQL, Artifact Registry) automated via modular **Terraform (IaC)** and OIDC keyless CI/CD pipelines.
 * **v4.0 (Next-Gen Container Orchestration):** Expanded infrastructure to **Kubernetes Orchestration** (EKS / GKE / local Kind), implementing custom Helm charts, Terraform-managed K8s manifests, and Horizontal Pod Autoscaling (HPA) for enterprise-grade workloads.
 * **v4.1 (DevSecOps Security Guardrails):** Integrated automated security scanning workflows featuring **Gitleaks** (secret detection), **Trivy** (multi-cloud container & dependency SCA scanning), and **Checkov** (Terraform IaC policy compliance).
-* **v4.2 (Observability & Monitoring):** Integrating Prometheus & Grafana stack via Helm for custom K8s metrics dashboards and FastAPI endpoint telemetry. *(in progress)*
+* **v4.2 (Observability & Monitoring):** Deployed the **Prometheus & Grafana** stack via Helm with custom `ServiceMonitor` CRDs to visualize real-time FastAPI QPS and P95 latency metrics. This lightweight pull-based model minimizes operational overhead for the current service scale, with **OpenTelemetry (OTel)** planned as a vendor-neutral telemetry pipeline if the architecture evolves into multi-layered distributed microservices.
 
 ---
 
@@ -52,6 +52,7 @@ An end-to-end, lightweight inventory management platform designed for daily stoc
 * **Kubernetes Migration & Management:** Container orchestration architecture leveraging custom Helm charts, Terraform-managed Kubernetes manifests, and Horizontal Pod Autoscaler (HPA) for dynamic traffic scaling.
 * **IaC State & Modular Architecture:** Decoupled Terraform modules (`environment/aws`, `environment/gcp`) with S3 + DynamoDB remote state-locking for safe infrastructure management.
 * **Zero-Trust Secrets & OIDC Auth:** Dynamic runtime credential injection via AWS Secrets Manager + KMS and GCP Secret Manager, paired with passwordless GitHub Actions OIDC cloud authentication.
+* **Full-Stack Observability:** Instrumented FastAPI endpoints with Prometheus metrics (`ServiceMonitor`) and built custom Grafana dashboards tracking real-time QPS and P95 latency.
 
 ---
 
@@ -156,7 +157,11 @@ inventory-db-aws-gcp-tf-k8s/
 ├── environment/               # Cloud infrastructure environments (Terraform)
 │   ├── aws/                   # AWS ECS/EKS Infrastructure modules
 │   └── gcp/                   # GCP Cloud Run & Cloud SQL Infrastructure modules
-├── inventory-k8s/             # Kubernetes manifests (01-08 YAML) & Helm chart
+├── inventory-k8s/                 # Kubernetes manifests (01-08 YAML) & Helm chart
+│   └── monitoring/                # Prometheus & Grafana observability stack
+│       ├── 09-servicemonitor.yaml # Prometheus ServiceMonitor CRD for FastAPI metrics
+│       ├── monitoring-values.yaml # Helm values for kube-prometheus-stack
+│       └── monitoring.png         # Grafana FastAPI QPS & P95 latency dashboard screenshot
 ├── repository/
 │   ├── excel_repository.py    # Data access layer for Excel persistence
 │   └── mysql_repository.py    # Data access layer for MySQL via SQLAlchemy
@@ -444,6 +449,12 @@ A safe sample Excel file is provided for testing and system demonstration:
 data/sample_inventory.xlsx
 ```
 
+## 📈 Kubernetes Observability (Prometheus & Grafana)
+
+Application-level metrics (`/metrics`) are scraped via Prometheus Operator `ServiceMonitor` and visualized in Grafana to track request throughput (QPS) and P95 response latency across Kubernetes pods:
+
+![Grafana FastAPI Observability Dashboard](inventory-k8s/monitoring/monitoring.png)
+
 ---
 
 ## ⚙️ GitHub Actions CI/CD & AI-Driven Failure Diagnosis
@@ -481,11 +492,11 @@ The application image is packaged and published to Docker Hub for public verific
 
 ### Public Image Artifacts
 * **Repository:** `alextwtpyeh/inventory-db-aws-terraform-k8s`
-* **Versioned Tag:** `alextwtpyeh/inventory-db-aws-terraform-k8s:v4.0.0`
+* **Versioned Tag:** `alextwtpyeh/inventory-db-aws-terraform-k8s:v4.2.0`
 * **Latest Tag:** `alextwtpyeh/inventory-db-aws-terraform-k8s:latest`
 
 * **Repository:** `alextwtpyeh/inventory-db-gcp-terraform-k8s`
-* **Versioned Tag:** `alextwtpyeh/inventory-db-gcp-terraform-k8s:v4.0.0`
+* **Versioned Tag:** `alextwtpyeh/inventory-db-gcp-terraform-k8s:v4.2.0`
 * **Latest Tag:** `alextwtpyeh/inventory-db-gcp-terraform-k8s:latest`
 
 ### Pull & Run Verification:

@@ -18,8 +18,6 @@ htmlcov/
 # Excel, data and chinese log files
 *.xlsx
 *.xls
-log_chinese.py
-data/terraform-drift-check.txt
 !data/sample_inventory.xlsx
 
 # Database / local volumes

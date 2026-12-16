@@ -15,7 +15,8 @@ spec:
     spec:
       containers:
       - name: inventory-app
-        image: tiangolo/uvicorn-gunicorn-fastapi:python3.10
+        image: local/inventory-app:v2-metrics
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 80
         envFrom:
@@ -50,7 +51,7 @@ spec:
         # --- Health Check Probes ---
         livenessProbe:
           httpGet:
-            path: /
+            path: /health
             port: 80
           initialDelaySeconds: 10
           periodSeconds: 10
@@ -59,7 +60,7 @@ spec:
 
         readinessProbe:
           httpGet:
-            path: /
+            path: /health
             port: 80
           initialDelaySeconds: 5
           periodSeconds: 5
